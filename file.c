@@ -34,7 +34,7 @@ struct ZIO* ZIOFindFile(char* file) {
     struct ZIO* zio = ZIONew();
     zio->file = strdup(file);
     zio->size = filesize;
-    zio->buffer = smalloc(filesize);
+    zio->buffer = smalloc(filesize + 1);
 
     if (!zio->file) {
         ZIOFree(zio);
